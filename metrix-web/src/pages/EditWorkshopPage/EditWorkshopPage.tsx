@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { useTranslation } from "@/i18n/useTranslation";
 import { useWorkshopStore } from "@/store/useWorkshopStore";
+import { confirm } from "@/store/useConfirmStore";
 import Spinner from "@/components/Spinner/Spinner";
 import type { Workshop, WorkshopForm } from "@/types/workshop";
 import styles from "./EditWorkshopPage.module.css";
@@ -60,7 +61,12 @@ function EditWorkshopForm({ workshop }: { workshop: Workshop }) {
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (!window.confirm(t.editWorkshop.confirmSave)) {
+    const ok = await confirm({
+      title: t.editWorkshop.title,
+      message: t.editWorkshop.confirmSave,
+      confirmText: t.editWorkshop.submit,
+    });
+    if (!ok) {
       return;
     }
 

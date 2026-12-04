@@ -167,7 +167,7 @@ metrix/
         ├── main.tsx            → the website starts here
         ├── App.tsx             → the routes (which page for which URL)
         ├── index.css           → global styles
-        ├── components/         → Layout (top menu + language button), Spinner
+        ├── components/         → Layout (top menu + language button), Spinner, ConfirmModal
         ├── pages/              → one folder for each page (.tsx + .module.css)
         ├── store/              → Zustand stores (talk to the API, save the language)
         ├── i18n/               → English and Arabic texts

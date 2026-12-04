@@ -9,7 +9,7 @@ const urlAPI = import.meta.env.VITE_API_URL;
 
 type WorkshopStore = {
   workshops: Workshop[];
-  createWorkshop: (form: WorkshopForm) => Promise<void>;
+  createWorkshop: (form: WorkshopForm) => Promise<boolean>;
   deleteWorkshop: (workshopId: number) => Promise<void>;
   getAllWorkshops: () => Promise<void>;
   updateWorkshop: (workshopId: number, form: WorkshopForm) => Promise<boolean>;
@@ -22,7 +22,7 @@ export const useWorkshopStore = create<WorkshopStore>((set) => ({
 
     if (form.meters.trim() === "" || !Number.isFinite(metersNumber)) {
       toast.error(getTranslation().messages.invalidMeters);
-      return;
+      return false;
     }
     try {
       const response = await axios.post(`${urlAPI}/workshop`, {
@@ -34,9 +34,10 @@ export const useWorkshopStore = create<WorkshopStore>((set) => ({
       toast.success(
         response.data.message || getTranslation().messages.workshopCreated,
       );
+      return true;
     } catch (error) {
       handleError(error);
-      return;
+      return false;
     }
   },
 

@@ -11,11 +11,21 @@ export default function AddWorkshopPage() {
     meters: "",
   });
 
+  const [isSaving, setIsSaving] = useState(false);
+
   const createWorkshop = useWorkshopStore((state) => state.createWorkshop);
 
-  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    createWorkshop(workshopData);
+    if (isSaving) return;
+
+    setIsSaving(true);
+    const saved = await createWorkshop(workshopData);
+    setIsSaving(false);
+
+    // Keep the data if it failed, so the user can fix it and send again.
+    if (!saved) return;
+
     setWorkshopData({
       customerName: "",
       productName: "",
@@ -85,8 +95,8 @@ export default function AddWorkshopPage() {
               placeholder={t.addWorkshop.metersPlaceholder}
             />
           </label>
-          <button type="submit" className="btnSubmitForm">
-            {t.addWorkshop.submit}
+          <button type="submit" className="btnSubmitForm" disabled={isSaving}>
+            {isSaving ? t.editWorkshop.saving : t.addWorkshop.submit}
           </button>
         </form>
       </div>

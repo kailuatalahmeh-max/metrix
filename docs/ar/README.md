@@ -198,7 +198,7 @@ metrix/
         ├── main.tsx            → هنا يبدأ الموقع
         ├── App.tsx             → المسارات (أي صفحة لأي رابط)
         ├── index.css           → التنسيقات العامة
-        ├── components/         → Layout (القائمة + زر اللغة)، Spinner
+        ├── components/         → Layout (القائمة + زر اللغة)، Spinner، ConfirmModal
         ├── pages/              → مجلد لكل صفحة (.tsx + .module.css)
         ├── store/              → مخازن Zustand (تتكلم مع الـ API، تحفظ اللغة)
         ├── i18n/               → النصوص الإنجليزية والعربية

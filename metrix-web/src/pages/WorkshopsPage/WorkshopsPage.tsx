@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router";
 import { useWorkshopStore } from "@/store/useWorkshopStore";
+import { confirm } from "@/store/useConfirmStore";
 import { useTranslation } from "@/i18n/useTranslation";
 import styles from "./WorkshopsPage.module.css";
 
@@ -17,7 +18,13 @@ export default function WorkshopsPage() {
     workshopId: number,
     customerName: string,
   ) => {
-    if (window.confirm(t.workshops.confirmDelete(customerName))) {
+    const ok = await confirm({
+      title: t.workshops.deleteTitle,
+      message: t.workshops.confirmDelete(customerName),
+      confirmText: t.workshops.delete,
+      danger: true,
+    });
+    if (ok) {
       const deleteWorkshop = useWorkshopStore.getState().deleteWorkshop;
       await deleteWorkshop(workshopId);
     }

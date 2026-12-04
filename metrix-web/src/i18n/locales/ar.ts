@@ -12,6 +12,7 @@ const ar: Translation = {
 
   common: {
     meterUnit: "م",
+    cancel: "إلغاء",
   },
 
   dashboard: {
@@ -53,6 +54,7 @@ const ar: Translation = {
     editLabel: (customerName: string) => `تعديل ورشة ${customerName}`,
     delete: "حذف",
     deleteLabel: (customerName: string) => `حذف ورشة ${customerName}`,
+    deleteTitle: "حذف الورشة",
     confirmDelete: (customerName: string) =>
       `حذف ورشة ${customerName}؟ لا يمكن التراجع عن ذلك.`,
   },

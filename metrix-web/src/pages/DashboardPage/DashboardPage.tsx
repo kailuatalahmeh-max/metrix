@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { toast } from "react-toastify";
 import { useStatisticsStore } from "@/store/useStatisticsStore";
 import { useWorkshopStore } from "@/store/useWorkshopStore";
+import { confirm } from "@/store/useConfirmStore";
 import { useTranslation } from "@/i18n/useTranslation";
 import styles from "./DashboardPage.module.css";
 
@@ -74,7 +75,12 @@ export default function DashboardPage() {
       return;
     }
 
-    if (!confirm(t.dashboard.confirmPayment)) {
+    const ok = await confirm({
+      title: t.dashboard.recordPayment,
+      message: t.dashboard.confirmPayment,
+      confirmText: t.dashboard.recordPayment,
+    });
+    if (!ok) {
       return;
     }
 

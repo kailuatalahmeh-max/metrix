@@ -10,6 +10,7 @@ const en = {
 
   common: {
     meterUnit: "m",
+    cancel: "Cancel",
   },
 
   dashboard: {
@@ -51,6 +52,7 @@ const en = {
     editLabel: (customerName: string) => `Edit workshop of ${customerName}`,
     delete: "Delete",
     deleteLabel: (customerName: string) => `Delete workshop of ${customerName}`,
+    deleteTitle: "Delete workshop",
     confirmDelete: (customerName: string) =>
       `Delete the workshop of ${customerName}? You cannot undo this.`,
   },
