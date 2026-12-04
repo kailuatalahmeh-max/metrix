@@ -53,6 +53,8 @@ const ar: Translation = {
     editLabel: (customerName: string) => `تعديل ورشة ${customerName}`,
     delete: "حذف",
     deleteLabel: (customerName: string) => `حذف ورشة ${customerName}`,
+    confirmDelete: (customerName: string) =>
+      `حذف ورشة ${customerName}؟ لا يمكن التراجع عن ذلك.`,
   },
 
   addWorkshop: {

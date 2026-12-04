@@ -51,6 +51,8 @@ const en = {
     editLabel: (customerName: string) => `Edit workshop of ${customerName}`,
     delete: "Delete",
     deleteLabel: (customerName: string) => `Delete workshop of ${customerName}`,
+    confirmDelete: (customerName: string) =>
+      `Delete the workshop of ${customerName}? You cannot undo this.`,
   },
 
   addWorkshop: {

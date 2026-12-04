@@ -13,12 +13,11 @@ export default function WorkshopsPage() {
     getAllWorkshops();
   }, [getAllWorkshops]);
 
-  const handleDeleteWorkshop = async (workshopId: number) => {
-    if (
-      window.confirm(
-        "Are you sure you want to delete this workshop? This action cannot be undone.",
-      )
-    ) {
+  const handleDeleteWorkshop = async (
+    workshopId: number,
+    customerName: string,
+  ) => {
+    if (window.confirm(t.workshops.confirmDelete(customerName))) {
       const deleteWorkshop = useWorkshopStore.getState().deleteWorkshop;
       await deleteWorkshop(workshopId);
     }
@@ -74,7 +73,9 @@ export default function WorkshopsPage() {
                       aria-label={t.workshops.deleteLabel(
                         workshop.customerName,
                       )}
-                      onClick={() => handleDeleteWorkshop(workshop.id)}
+                      onClick={() =>
+                        handleDeleteWorkshop(workshop.id, workshop.customerName)
+                      }
                     >
                       {t.workshops.delete}
                     </button>
