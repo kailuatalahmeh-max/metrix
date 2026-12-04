@@ -47,6 +47,8 @@ const en = {
     date: "Date",
     actions: "Actions",
     empty: "No workshops yet.",
+    edit: "Edit",
+    editLabel: (customerName: string) => `Edit workshop of ${customerName}`,
     delete: "Delete",
     deleteLabel: (customerName: string) => `Delete workshop of ${customerName}`,
   },
@@ -65,6 +67,17 @@ const en = {
     submit: "Send data",
   },
 
+  editWorkshop: {
+    title: "Edit Workshop",
+    formTitle: (id: number) => `Workshop #${id}`,
+    submit: "Save changes",
+    saving: "Saving…",
+    cancel: "Cancel",
+    loading: "Loading workshop…",
+    confirmSave: "Save changes to this workshop?",
+    notFound: "Workshop not found.",
+  },
+
   notFound: {
     title: "Page not found",
     back: "Back to dashboard",
@@ -75,6 +88,7 @@ const en = {
     workshopCreated: "Workshop created successfully!",
     workshopDeleted: "Workshop deleted successfully!",
     paymentRecorded: "Payment recorded!",
+    workshopUpdated: "Workshop updated successfully!",
     error: "An error occurred.",
     unexpectedError: "An unexpected error occurred.",
   },

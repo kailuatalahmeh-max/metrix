@@ -26,7 +26,15 @@ export class WorkshopService {
     const workshop = await this.prisma.workshop.delete({
       where: { id: workshopId },
     });
-    
+
+    return toResponse(workshop);
+  }
+
+  async updateWorkshop(workshopId: number, data: CreateWorkshopDto) {
+    const workshop = await this.prisma.workshop.update({
+      where: { id: workshopId },
+      data,
+    });
     return toResponse(workshop);
   }
 }

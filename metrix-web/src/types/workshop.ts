@@ -1,12 +1,16 @@
 export type Workshop = {
   id: number;
   customerName: string;
-  productName: string;
+  productName: string | null; // optional in the database
   region: string;
   meters: number;
   createdAt: string;
 };
 
-export type WorkshopForm = Omit<Workshop, "id" | "createdAt" | "meters"> & {
+// Form inputs always hold text, so every field is a string here.
+export type WorkshopForm = {
+  customerName: string;
+  productName: string;
+  region: string;
   meters: string;
 };

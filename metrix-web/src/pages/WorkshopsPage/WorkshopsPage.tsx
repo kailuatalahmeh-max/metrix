@@ -61,7 +61,13 @@ export default function WorkshopsPage() {
                   <td className={styles.number}>{workshop.meters}</td>
                   <td>{new Date(workshop.createdAt).toLocaleString(locale)}</td>
                   <td className={styles.actions}>
-                    {/* TODO: add onClick to delete this workshop */}
+                    <Link
+                      to={`/workshops/edit/${workshop.id}`}
+                      className={styles.editButton}
+                      aria-label={t.workshops.editLabel(workshop.customerName)}
+                    >
+                      {t.workshops.edit}
+                    </Link>
                     <button
                       type="button"
                       className={styles.deleteButton}

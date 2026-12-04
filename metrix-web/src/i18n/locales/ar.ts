@@ -49,6 +49,8 @@ const ar: Translation = {
     date: "التاريخ",
     actions: "إجراءات",
     empty: "لا توجد ورش بعد.",
+    edit: "تعديل",
+    editLabel: (customerName: string) => `تعديل ورشة ${customerName}`,
     delete: "حذف",
     deleteLabel: (customerName: string) => `حذف ورشة ${customerName}`,
   },
@@ -67,6 +69,17 @@ const ar: Translation = {
     submit: "إرسال البيانات",
   },
 
+  editWorkshop: {
+    title: "تعديل الورشة",
+    formTitle: (id: number) => `ورشة رقم ${id}`,
+    submit: "حفظ التغييرات",
+    saving: "جارٍ الحفظ…",
+    cancel: "إلغاء",
+    loading: "جارٍ تحميل الورشة…",
+    confirmSave: "حفظ التغييرات على هذه الورشة؟",
+    notFound: "الورشة غير موجودة.",
+  },
+
   notFound: {
     title: "الصفحة غير موجودة",
     back: "العودة إلى لوحة التحكم",
@@ -77,6 +90,7 @@ const ar: Translation = {
     workshopCreated: "تمت إضافة الورشة بنجاح!",
     workshopDeleted: "تم حذف الورشة بنجاح!",
     paymentRecorded: "تم تسجيل الدفعة!",
+    workshopUpdated: "تم تحديث الورشة بنجاح!",
     error: "حدث خطأ.",
     unexpectedError: "حدث خطأ غير متوقع.",
   },

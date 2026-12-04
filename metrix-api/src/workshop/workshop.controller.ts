@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put } from '@nestjs/common';
 import { CreateWorkshopDto } from './dto/create-workshop.dto.js';
 import { WorkshopService } from './workshop.service.js';
 
@@ -21,5 +21,13 @@ export class WorkshopController {
   @Delete('/:workshopId')
   delete(@Param('workshopId', ParseIntPipe) workshopId: number) {
     return this.workshopService.deleteWorkshop(workshopId);
+  }
+
+  @Put('/:workshopId')
+  update(
+    @Param('workshopId', ParseIntPipe) workshopId: number,
+    @Body() body: CreateWorkshopDto,
+  ) {
+    return this.workshopService.updateWorkshop(workshopId, body);
   }
 }

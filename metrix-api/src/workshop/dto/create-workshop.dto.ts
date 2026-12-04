@@ -1,21 +1,36 @@
-import { IsNotEmpty, IsNumber, IsPositive, IsString, MaxLength } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsPositive,
+  IsString,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
 import { Transform } from 'class-transformer';
 
+export const Trim = () =>
+  Transform(({ value }) => (typeof value === 'string' ? value.trim() : value));
+
 export class CreateWorkshopDto {
-  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @Trim()
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
+  @MinLength(3)
   customerName: string;
 
+  @Trim()
   @IsString()
-  @IsNotEmpty()
+  @IsOptional()
   @MaxLength(100)
-  productName: string;
+  productName?: string;
 
+  @Trim()
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
+  @MinLength(3)
   region: string;
 
   @IsNumber({ maxDecimalPlaces: 2 })

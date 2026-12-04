@@ -19,7 +19,7 @@ export class PrismaErrorFilter implements ExceptionFilter {
     const knownErrors = [
       {
         catchingError: exception instanceof Prisma.PrismaClientValidationError,
-        message: 'نوع البيانات المُرسلة غير صحيح',
+        message: 'Invalid input data',
         statusCode: 400,
       },
       {
